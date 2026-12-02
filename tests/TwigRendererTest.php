@@ -7,12 +7,28 @@ use Apie\HtmlBuilders\Assets\AssetManager;
 use Apie\HtmlBuilders\TestHelpers\AbstractRenderTestCase;
 use Apie\Tests\TwigTemplateLayoutRenderer\Fixtures\Dummy;
 use Apie\Tests\TwigTemplateLayoutRenderer\Fixtures\MissingTemplate;
+use Apie\TwigTemplateLayoutRenderer\Extension\ComponentHelperExtension;
 use Apie\TwigTemplateLayoutRenderer\TwigRenderer;
 use PHPUnit\Framework\TestCase;
 use Twig\Error\LoaderError;
 
 class TwigRendererTest extends TestCase
 {
+
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function it_creates_same_origin_javascript_cdn_urls(): void
+    {
+        $extension = new ComponentHelperExtension(AbstractRenderTestCase::createTwigRuntimeForTests());
+
+        self::assertSame(
+            '/npm/@ionic/core@7/dist/ionic/ionic.esm.js',
+            $extension->cdnUrl('@ionic/core', '7', 'dist/ionic/ionic.esm.js')
+        );
+        self::assertSame(
+            '/npm/package@latest',
+            $extension->cdnUrl('package', 'latest', '')
+        );
+    }
 
     private function given_a_twig_renderer(): TwigRenderer
     {

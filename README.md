@@ -16,6 +16,10 @@ The code is maintained in a monorepo, so PR's need to be sent to the [monorepo](
 ## Documentation
 Renders Apie layouts and components with Twig.
 
+Templates can use `cdnUrl(package, version, path)` to generate same-origin URLs through
+`apie/javascript-cdn`, for example `{{ cdnUrl('@ionic/core', '7', 'dist/ionic/ionic.esm.js') }}`.
+The renderer package requires `apie/javascript-cdn` so those URLs are served by the application.
+
 ### Standalone usage
 Install it with:
 ```bash

@@ -62,6 +62,14 @@ class ComponentHelperExtension extends AbstractExtension
         return $refl->getConstant($constantName);
     }
 
+    public function cdnUrl(string $package, string $version, string $path): string
+    {
+        $url = '/npm/' . trim($package, '/') . '@' . trim($version, '/');
+        $path = trim($path, '/');
+
+        return $path === '' ? $url : $url . '/' . $path;
+    }
+
     public function translate(string|AbstractTranslation|TranslationStringSet $translation): string
     {
         $apieContext = $this->getCurrentContext();
@@ -102,6 +110,7 @@ class ComponentHelperExtension extends AbstractExtension
             new TwigFunction('component', [$this, 'component'], ['is_safe' => ['all']]),
             new TwigFunction('isPrototyped', [$this, 'isPrototyped']),
             new TwigFunction('apieConstant', [$this, 'apieConstant']),
+            new TwigFunction('cdnUrl', [$this, 'cdnUrl']),
             new TwigFunction('translate', [$this, 'translate'], []),
             new TwigFunction('property', [$this, 'property'], []),
             new TwigFunction('assetUrl', [$this, 'assetUrl'], []),
