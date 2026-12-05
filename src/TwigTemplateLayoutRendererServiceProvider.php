@@ -26,9 +26,9 @@ class TwigTemplateLayoutRendererServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\TwigTemplateLayoutRenderer\Command\CreateCustomLayoutRendererCommand::class,
-            array(
-              0 =>
-              array(
+            array (
+              0 => 
+              array (
                 'name' => 'console.command',
               ),
             )
