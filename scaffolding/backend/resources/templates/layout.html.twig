@@ -1,6 +1,6 @@
 <html>
     <head>
-        <title>{{ property('title') }}</title>
+        <title>{{ property('titleFormat')|format(translate(property('title'))) }}</title>
         <style>
             {{ assetContent('main.css') }}
         </style>
